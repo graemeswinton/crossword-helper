@@ -1,3 +1,16 @@
+What's That Word, Joe? - credits and licences
+https://whatsthatword.co.uk
+
+Words and phrases: UK Advanced Cryptics Dictionary, Copyright (c) 2009 J Ross Beresford
+Additional words: SCOWL, and an-array-of-english-words
+Meanings and more phrases: WordNet, Copyright Princeton University
+Font: Libre Franklin
+
+The lists have been combined, corrected and trimmed for this site.
+The full notice for each one follows.
+
+==========
+
 UK Advanced Cryptics Dictionary
 
 Copyright (c) 2009 J Ross Beresford
