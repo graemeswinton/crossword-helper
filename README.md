@@ -1,4 +1,4 @@
-# Crossword helper
+# What's That Word
 
 A free crossword solver with no ads. Choose a length from 2 to 15, type the letters you have and press Solve.
 
