@@ -80,7 +80,7 @@ const GROUPS=['Everyday words','Less common words','Phrases and names','Rare wor
 const cache={};
 let n=7, run=0;
 const cells=()=>[...$('cells').querySelectorAll('input')];
-const plain=s=>s.normalize('NFD').toLowerCase().replace(/[^a-z]/g,'');
+const plain=s=>s.toLowerCase().replace(/ø/g,'o').normalize('NFD').replace(/[^a-z]/g,'');
 
 // Word files are fetched once per length: words/2.json to words/15.json
 const load=len=>cache[len]??=fetch(`words/${len}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
