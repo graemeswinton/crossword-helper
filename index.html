@@ -90,7 +90,7 @@ footer a{color:inherit}
 <p id="status" role="status" tabindex="-1">Your answers will appear here.</p>
 <div id="results"></div>
 </main>
-<footer><div class="in"><a href="licences.txt">Credits and licences</a></div></footer>
+<footer><div class="in"><a id="credits" href="credits.html">Credits and licences</a></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i), PAGE=40;
@@ -174,7 +174,12 @@ let saved=7;try{saved=+localStorage.getItem('crossword-length')||7}catch{}
 const start=d=>setLength(d?.n||Math.min(15,Math.max(2,saved)),d?.v||[]);
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({n,v:cells().map(c=>c.value)}));
-hot?.ready?hot.ready(start):start(hot?.data);
+// Keep the letters and answers for the trip to the credits page and back
+let trip;try{trip=JSON.parse(sessionStorage.getItem('crossword-trip'));sessionStorage.removeItem('crossword-trip')}catch{}
+addEventListener('pageshow',e=>{if(e.persisted)try{sessionStorage.removeItem('crossword-trip')}catch{}});
+$('credits').addEventListener('click',()=>{try{sessionStorage.setItem('crossword-trip',JSON.stringify({n,v:cells().map(c=>c.value),solved:!!$('results').firstChild}))}catch{}});
+hot?.ready?hot.ready(start):start(hot?.data||trip);
+if(trip?.solved)solve();
 }
 </script>
 </body>
