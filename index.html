@@ -118,7 +118,7 @@ function setLength(len,letters=[]){
   try{localStorage.setItem('crossword-length',n)}catch{}
   load(n).catch(()=>{});
 }
-function reset(msg='Your answers will appear here.'){run++;$('results').replaceChildren();$('status').textContent=msg}
+function reset(msg='Your answers will appear here.'){run++;$('results').replaceChildren();$('status').textContent=msg;showTop()}
 
 $('lengths').innerHTML=Array.from({length:14},(_,i)=>`<button type="button" id="len-${i+2}" data-n="${i+2}" aria-label="${i+2} letters">${i+2}</button>`).join('');
 $('lengths').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setLength(+b.dataset.n,cells().map(c=>c.value));reset();$('cell-0').focus({preventScroll:true})});
@@ -170,13 +170,14 @@ async function solve(){
   const hits=words.filter(w=>v.every((c,i)=>!c||w[3][i]===c)), pat=v.map(c=>c.toUpperCase()||'_').join(' ');
   $('status').textContent=hits.length?`${hits.length.toLocaleString('en-GB')} ${hits.length===1?'answer fits':'answers fit'} ${pat}`:`Nothing fits ${pat}. Try removing a letter you’re less sure of.`;
   $('results').replaceChildren(...GROUPS.map((g,i)=>[g,hits.filter(w=>w[1]===i)]).filter(x=>x[1].length).map(x=>group(...x)));
+  showTop();
   document.activeElement?.blur();
   $('status').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();solve()});
 
-// Back to top appears once the page has moved a little way
-const showTop=()=>{$('top').hidden=scrollY<300};
+// Back to top appears once answers are showing and the page has moved a little way
+const showTop=()=>{$('top').hidden=scrollY<300||!$('results').firstChild};
 addEventListener('scroll',showTop,{passive:true});showTop();
 $('top').addEventListener('click',()=>{
   $('lengths').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
