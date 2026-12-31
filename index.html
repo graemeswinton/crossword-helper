@@ -85,12 +85,17 @@ li span{font-size:17px;line-height:1.4;color:var(--soft)}
 footer{color:light-dark(#70777d,#8b949b);font-size:12px;border-top:1px solid var(--line)}
 footer .in{padding-block:22px}
 footer a{color:inherit}
+/* Matches the number squares: same height, and the same width sum as #lengths */
+#top{position:fixed;z-index:1;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:calc((min(100vw,1000px) - 110px)/14);height:48px;padding:0;border:2px solid #111;background:#fff;color:#111}
+#top svg{display:block;margin:auto}
+@media(max-width:700px){#top{width:calc((100vw - 68px)/7)}}
 </style>
 <main class="in">
 <p id="status" role="status" tabindex="-1">Your answers will appear here.</p>
 <div id="results"></div>
 </main>
 <footer><div class="in"><a id="credits" href="credits.html">Credits and licences</a></div></footer>
+<button id="top" type="button" aria-label="Back to top" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 18V3M3 10l7-7 7 7"/></svg></button>
 <script>
 {
 const $=i=>document.getElementById(i), PAGE=40;
@@ -169,6 +174,14 @@ async function solve(){
   $('status').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();solve()});
+
+// Back to top appears once the page has moved a little way
+const showTop=()=>{$('top').hidden=scrollY<300};
+addEventListener('scroll',showTop,{passive:true});showTop();
+$('top').addEventListener('click',()=>{
+  $('lengths').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+  scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
 
 let saved=7;try{saved=+localStorage.getItem('crossword-length')||7}catch{}
 const start=d=>setLength(d?.n||Math.min(15,Math.max(2,saved)),d?.v||[]);
